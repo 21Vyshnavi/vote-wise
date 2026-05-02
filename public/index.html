@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VoteWise — a nonpartisan, AI-powered election education assistant. Learn how to vote, understand election processes, and explore civic history." />
+  <meta name="theme-color" content="#1565c0" />
+  <title>VoteWise — Election Education Assistant</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+  <!-- Google Charts -->
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Skip link for screen readers and keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ─── HEADER ─────────────────────────────────────────────────── -->
+  <header role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🗳️</span>
+        <div>
+          <span class="brand-name">VoteWise</span>
+          <span class="brand-tagline">Election Education Assistant</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <label for="language-select" class="sr-only">Translate responses to another language</label>
+        <select id="language-select" title="Translate AI responses">
+          <option value="en">🌐 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="hi">🇮🇳 हिंदी</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="de">🇩🇪 Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── NAV TABS ───────────────────────────────────────────────── -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner" role="tablist" aria-label="VoteWise sections">
+      <button class="nav-tab active" data-tab="chat" role="tab" aria-selected="true" aria-controls="tab-chat">
+        <span class="material-icons" aria-hidden="true">chat</span>
+        Ask VoteWise
+      </button>
+      <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz">
+        <span class="material-icons" aria-hidden="true">quiz</span>
+        Take a Quiz
+      </button>
+      <button class="nav-tab" data-tab="learn" role="tab" aria-selected="false" aria-controls="tab-learn">
+        <span class="material-icons" aria-hidden="true">school</span>
+        Election Guide
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── MAIN ───────────────────────────────────────────────────── -->
+  <main id="main-content" role="main">
+
+    <!-- ══════════════ CHAT TAB ══════════════ -->
+    <div id="tab-chat" class="tab-content active" role="tabpanel" aria-labelledby="tab-chat-btn">
+      <div class="chat-layout">
+
+        <!-- Topics sidebar -->
+        <aside class="topics-sidebar" aria-label="Quick topic shortcuts">
+          <h2 class="sidebar-heading">Quick Topics</h2>
+          <div id="topics-list" class="topics-list" aria-label="Click a topic to ask VoteWise">
+            <div class="loading-topics" aria-live="polite">Loading topics…</div>
+          </div>
+
+          <div class="fact-box" role="region" aria-label="Rotating civic fact">
+            <h3 class="fact-heading">
+              <span class="material-icons" aria-hidden="true">lightbulb</span>
+              Did You Know?
+            </h3>
+            <p id="fact-text" aria-live="polite" aria-atomic="true">Loading civic fact…</p>
+          </div>
+        </aside>
+
+        <!-- Chat section -->
+        <section class="chat-section" aria-label="Chat with VoteWise">
+
+          <!-- Message log -->
+          <div
+            id="chat-messages"
+            class="chat-messages"
+            role="log"
+            aria-live="polite"
+            aria-label="Chat conversation"
+            tabindex="0"
+          >
+            <!-- Welcome message -->
+            <article class="message assistant-message">
+              <div class="msg-avatar" aria-hidden="true">🗳️</div>
+              <div class="msg-body">
+                <div class="msg-bubble">
+                  <p>Hello! I'm <strong>VoteWise</strong>, your nonpartisan election education assistant — powered by <strong>Google Gemini AI</strong>.</p>
+                  <p>I can help you understand:</p>
+                  <ul>
+                    <li>How to register and cast your vote</li>
+                    <li>How different types of elections work</li>
+                    <li>The Electoral College and presidential elections</li>
+                    <li>Voting rights history and protections</li>
+                    <li>Election security, campaign finance, and more</li>
+                  </ul>
+                  <p>What would you like to learn about today? 👇</p>
+                </div>
+                <span class="msg-sender">VoteWise</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Input area -->
+          <div class="chat-input-area" role="form" aria-label="Send a message">
+            <div class="input-row">
+              <label for="chat-input" class="sr-only">Type your election question</label>
+              <textarea
+                id="chat-input"
+                placeholder="Ask about elections, voting rights, the Electoral College…"
+                rows="1"
+                maxlength="2000"
+                aria-label="Your question"
+                aria-describedby="input-hint"
+              ></textarea>
+              <button
+                id="send-btn"
+                aria-label="Send message"
+                title="Send (Enter)"
+              >
+                <span class="material-icons" aria-hidden="true">send</span>
+              </button>
+            </div>
+            <p id="input-hint" class="input-hint">
+              Powered by <strong>Google Gemini</strong> &amp; <strong>Google Translate</strong> · Nonpartisan &amp; Educational
+            </p>
+          </div>
+
+        </section>
+      </div>
+    </div>
+
+    <!-- ══════════════ QUIZ TAB ══════════════ -->
+    <div id="tab-quiz" class="tab-content" role="tabpanel" aria-labelledby="tab-quiz-btn">
+      <div class="quiz-container">
+
+        <!-- Intro card -->
+        <div id="quiz-intro" class="quiz-card">
+          <div class="quiz-intro-icon" aria-hidden="true">📊</div>
+          <h2>Test Your Election Knowledge</h2>
+          <p>How well do you know the U.S. election process? Take this quiz to find out. Every question includes a detailed explanation.</p>
+          <div class="quiz-meta" aria-label="Quiz details">
+            <div class="quiz-meta-item">
+              <span class="quiz-meta-num">8</span>
+              <span class="quiz-meta-label">Questions</span>
+            </div>
+            <div class="quiz-meta-item">
+              <span class="quiz-meta-num">~5</span>
+              <span class="quiz-meta-label">Minutes</span>
+            </div>
+            <div class="quiz-meta-item">
+              <span class="quiz-meta-num">Free</span>
+              <span class="quiz-meta-label">Always</span>
+            </div>
+          </div>
+          <button id="start-quiz-btn" class="btn-primary">
+            <span class="material-icons" aria-hidden="true">play_arrow</span>
+            Start Quiz
+          </button>
+        </div>
+
+        <!-- Question card -->
+        <div id="quiz-question" class="quiz-card" style="display:none" aria-live="polite">
+          <div class="progress-bar-wrap" aria-label="Quiz progress">
+            <div
+              class="progress-bar-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Quiz progress"
+            >
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="progress-text" class="progress-text">Question 1 of 8</span>
+          </div>
+
+          <h2 id="question-text" class="question-text"></h2>
+
+          <div
+            id="options-container"
+            class="options-container"
+            role="radiogroup"
+            aria-label="Answer choices"
+          ></div>
+
+          <div id="explanation-box" class="explanation-box" style="display:none" aria-live="polite"></div>
+
+          <button id="next-btn" class="btn-primary next-btn" style="display:none">
+            Next Question
+            <span class="material-icons" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <!-- Results card -->
+        <div id="quiz-results" class="quiz-card" style="display:none" aria-live="polite">
+          <div class="results-trophy" aria-hidden="true">🏆</div>
+          <h2>Quiz Complete!</h2>
+          <p id="results-text" class="results-text"></p>
+          <div id="score-chart" class="score-chart" aria-label="Score breakdown chart"></div>
+          <div class="results-actions">
+            <button id="retake-quiz-btn" class="btn-secondary">
+              <span class="material-icons" aria-hidden="true">replay</span>
+              Retake Quiz
+            </button>
+            <button id="chat-from-quiz-btn" class="btn-primary">
+              <span class="material-icons" aria-hidden="true">chat</span>
+              Ask VoteWise More
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════ LEARN TAB ══════════════ -->
+    <div id="tab-learn" class="tab-content" role="tabpanel" aria-labelledby="tab-learn-btn">
+      <div class="learn-container">
+        <h2 class="learn-title">Election Process Guide</h2>
+        <p class="learn-intro">
+          A visual overview of the U.S. election lifecycle — from voter registration to presidential inauguration.
+          Powered by <strong>Google Charts</strong>.
+        </p>
+
+        <!-- Google Charts Timeline -->
+        <div
+          id="election-timeline"
+          class="timeline-chart"
+          aria-label="Election process timeline visualization"
+          aria-describedby="timeline-desc"
+        ></div>
+        <p id="timeline-desc" class="sr-only">
+          A timeline chart showing the phases of a U.S. election year including voter registration,
+          primaries, campaigns, early voting, Election Day, vote counting, Electoral College vote, and inauguration.
+        </p>
+
+        <!-- Info grid -->
+        <div class="info-grid" role="list" aria-label="Election process topics">
+
+          <article class="info-card" tabindex="0" role="listitem">
+            <div class="info-card-icon" aria-hidden="true">📋</div>
+            <h3>Voter Registration</h3>
+            <p>Most states require registration 15–30 days before an election. Some allow same-day registration. Visit <a href="https://vote.gov" target="_blank" rel="noopener noreferrer"><strong>Vote.gov</strong></a> to check your state's requirements and register online.</p>
+          </article>
+
+          <article class="info-card" tabindex="0" role="listitem">
+            <div class="info-card-icon" aria-hidden="true">🗓️</div>
+            <h3>Types of Elections</h3>
+            <p>
+              <strong>Primary:</strong> Selects each party's nominee<br>
+              <strong>General:</strong> Final vote between nominees<br>
+              <strong>Special:</strong> Fills a vacant seat mid-term<br>
+              <strong>Runoff:</strong> Held when no majority winner
+            </p>
+          </article>
+
+          <article class="info-card" tabindex="0" role="listitem">
+            <div class="info-card-icon" aria-hidden="true">🗳️</div>
+            <h3>Voting Methods</h3>
+            <p>
+              <strong>In-Person:</strong> At your polling place on Election Day<br>
+              <strong>Early Voting:</strong> Cast your ballot days before Election Day<br>
+              <strong>Mail-In / Absentee:</strong> Vote by postal mail from home
+            </p>
+          </article>
+
+          <article class="info-card" tabindex="0" role="listitem">
+            <div class="info-card-icon" aria-hidden="true">🏛️</div>
+            <h3>Electoral College</h3>
+            <p>538 total electors. A presidential candidate needs 270 electoral votes to win. Each state's electoral votes equal its total Congressional representation (House seats + 2 Senators).</p>
+          </article>
+
+          <article class="info-card" tabindex="0" role="listitem">
+            <div class="info-card-icon" aria-hidden="true">✅</div>
+            <h3>How Votes Are Counted</h3>
+            <p>Ballots are counted by trained election workers, verified by bipartisan teams, and subject to post-election audits. Results are then formally certified by state officials before becoming official.</p>
+          </article>
+
+          <article class="info-card" tabindex="0" role="listitem">
+            <div class="info-card-icon" aria-hidden="true">⚖️</div>
+            <h3>Your Voting Rights</h3>
+            <p>You have the right to vote free from intimidation, receive assistance if needed, request a provisional ballot if your registration is in question, and have every valid vote counted.</p>
+          </article>
+
+        </div>
+
+        <!-- Official resources -->
+        <section class="resources-section" aria-label="Official election resources">
+          <h3>Official Resources</h3>
+          <div class="resources-grid">
+            <a href="https://vote.gov" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="material-icons" aria-hidden="true">open_in_new</span>
+              Vote.gov — Official U.S. Voter Info
+            </a>
+            <a href="https://www.usa.gov/absentee-voting" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="material-icons" aria-hidden="true">open_in_new</span>
+              USA.gov — Absentee Voting Guide
+            </a>
+            <a href="https://www.ncsl.org/elections-and-campaigns" target="_blank" rel="noopener noreferrer" class="resource-link">
+              <span class="material-icons" aria-hidden="true">open_in_new</span>
+              NCSL — State Election Laws
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <p>VoteWise is a nonpartisan civic education tool. Information is general in nature — always verify details with your local election authority.</p>
+    <p class="footer-powered">
+      Powered by
+      <strong>Google Gemini AI</strong> ·
+      <strong>Google Cloud Run</strong> ·
+      <strong>Google Translate</strong> ·
+      <strong>Google Charts</strong>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
